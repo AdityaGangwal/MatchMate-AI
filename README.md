@@ -3,7 +3,11 @@
 > **Watching the match is easy. Understanding everything happening in it isn't.**
 > MatchMate opens beside the live video and explains the game as it unfolds, so fans never have to leave the match to Google a question.
 
-**[▶ Live demo](https://YOUR-APP-NAME.streamlit.app)**  · **[Architecture](docs/ARCHITECTURE.md)**
+
+**[Try MatchMate AI – Open Live Demo](https://matchmate-ai.streamlit.app/)**  
+
+**[Explore the Technical Architecture](docs/ARCHITECTURE.md)**
+
 
 > ⚠️ **Prototype note:** all match data is **simulated** and every player is **fictional**. This is an independent project inspired by fantasy-sports live screens. It uses no official logos or assets.
 

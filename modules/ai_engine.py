@@ -187,38 +187,81 @@ def answer(question, match, d, changes, chunks, mode, history):
     hist = "\n".join(f"{m['role']}: {m['content']}" for m in history[-4:])
     prompt = (f"MATCH FACTS:\n{mc.context_text(match)}\n\nCHANGES SINCE LAST QUESTION:\n{changes}\n\n"
               f"KNOWLEDGE:\n{knowledge}\n\nRECENT CHAT:\n{hist}\n\nQUESTION: {question}")
-    # try:
-    #     from google import genai
-    #     from google.genai import types
-    #     client = genai.Client(api_key=key)  # keep a reference: a temporary client can be closed before the request is sent
-    #     r = client.models.generate_content(
-    #         model=_model(), contents=prompt,
-    #         config=types.GenerateContentConfig(system_instruction=SYSTEM.format(style=STYLES[mode]), temperature=0.3))
-    #     if r.text:
-    #         return r.text, "gemini", None
-    #     note = "Gemini returned an empty answer."
-    # except Exception as ex:
-    #     note = f"{type(ex).__name__}: {str(ex)[:180]} (model: {_model()})"
+    # note = None
+    # models = [m for m in (_model(), (os.getenv("GEMINI_FALLBACK_MODEL") or "").strip()) if m]
+    # for model in models:
+    #     for attempt in range(3):  # short outages (503 / 429) are usually gone in a second or two
+    #         try:
+    #             from google import genai
+    #             from google.genai import types
+    #             client = genai.Client(api_key=key)  # keep a reference so the client is not closed early
+    #             r = client.models.generate_content(
+    #                 model=model, contents=prompt,
+    #                 config=types.GenerateContentConfig(system_instruction=SYSTEM.format(style=STYLES[mode]), temperature=0.3))
+    #             if r.text:
+    #                 return r.text, "gemini", None
+    #             note = "Gemini returned an empty answer."
+    #             break
+    #         except Exception as ex:
+    #             note = f"{type(ex).__name__}: {str(ex)[:180]} (model: {model})"
+    #             busy = any(t in str(ex) for t in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "overloaded"))
+    #             if busy and attempt < 2:
+    #                 time.sleep(1.5 * (attempt + 1))
+    #                 continue
+    #             break
+    # return offline_answer(d, chunks, mode, changes, question, match), "offline", note
+
     note = None
-    models = [m for m in (_model(), (os.getenv("GEMINI_FALLBACK_MODEL") or "").strip()) if m]
-    for model in models:
-        for attempt in range(3):  # short outages (503 / 429) are usually gone in a second or two
+    model = _model()
+
+    for attempt in range(2):
+        try:
+            from google import genai
+            from google.genai import types
+
+            client = genai.Client(
+                api_key=key,
+                http_options=types.HttpOptions(timeout=5000)
+            )
+
             try:
-                from google import genai
-                from google.genai import types
-                client = genai.Client(api_key=key)  # keep a reference so the client is not closed early
                 r = client.models.generate_content(
-                    model=model, contents=prompt,
-                    config=types.GenerateContentConfig(system_instruction=SYSTEM.format(style=STYLES[mode]), temperature=0.3))
+                    model=model,
+                    contents=prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM.format(
+                            style=STYLES[mode]
+                        ),
+                        temperature=0.3
+                    )
+                )
+
                 if r.text:
                     return r.text, "gemini", None
+
                 note = "Gemini returned an empty answer."
                 break
-            except Exception as ex:
-                note = f"{type(ex).__name__}: {str(ex)[:180]} (model: {model})"
-                busy = any(t in str(ex) for t in ("503", "UNAVAILABLE", "429", "RESOURCE_EXHAUSTED", "overloaded"))
-                if busy and attempt < 2:
-                    time.sleep(1.5 * (attempt + 1))
-                    continue
-                break
-    return offline_answer(d, chunks, mode, changes, question, match), "offline", note
+
+            finally:
+                client.close()
+
+        except Exception as ex:
+            note = f"{type(ex).__name__}: {str(ex)[:180]}"
+
+            busy = any(
+                t in str(ex)
+                for t in (
+                    "503", "UNAVAILABLE", "429",
+                    "RESOURCE_EXHAUSTED", "overloaded"
+                )
+            )
+
+            if busy and attempt == 0:
+                time.sleep(1)
+                continue
+
+            break
+
+    return offline_answer(
+        d, chunks, mode, changes, question, match
+    ), "offline", note
