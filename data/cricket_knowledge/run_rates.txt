@@ -1,0 +1,7 @@
+The current run rate (CRR) is the number of runs a team has scored per over so far. It is runs divided by overs bowled. It tells you how fast a team is scoring right now.
+
+The required run rate (RRR) is the number of runs per over a chasing team must score from this point to win. It is runs still needed times six, divided by balls left. If the required rate is higher than the current rate, the chasing team is falling behind and must accelerate.
+
+When the required rate climbs above about 12 runs per over, the chase becomes difficult in T20 because batters must hit a boundary almost every over. A wicket at that stage pushes the required rate up even more, because fewer batters remain to take risks.
+
+A gap between the required rate and the current rate is the clearest sign of pressure. Commentators watch it to decide who is ahead in the chase.

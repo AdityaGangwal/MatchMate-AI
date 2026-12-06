@@ -1,0 +1,5 @@
+A T20 match has two innings. Each team bats once for a maximum of 20 overs, and an over is six legal balls bowled by one bowler. The team batting first sets a total, and the team batting second chases it.
+
+The target is one more than the first team's score. If a team scores 185, the chasing side needs 186 to win. A team is all out when ten wickets have fallen, or in practice when only one batter is left standing.
+
+A wicket is a dismissal: the batter is bowled, caught, run out, LBW or stumped. Wickets are a resource. A team with many wickets in hand can swing hard, while a team that has lost many must play safer.

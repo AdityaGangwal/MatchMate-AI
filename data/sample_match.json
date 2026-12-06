@@ -1,0 +1,39 @@
+{
+  "match_id": "sample-001",
+  "title": "T20I · 3rd T20 (Simulated)",
+  "venue": "Sample Stadium, Mumbai",
+  "pitch": "Dry, slow, offering turn",
+  "dew": "Heavy dew in the second innings",
+  "batting_team": "India",
+  "batting_short": "IND",
+  "bowling_team": "Australia",
+  "bowling_short": "AUS",
+  "first_innings": {"score": "185/6", "overs": "20.0"},
+  "target": 186,
+  "total_balls": 120,
+  "runs": 142,
+  "wickets": 4,
+  "balls": 98,
+  "striker": 0,
+  "batters": [
+    {"name": "Arjun Rao", "runs": 48, "balls": 29, "fours": 5, "sixes": 2},
+    {"name": "Vihaan Sethi", "runs": 12, "balls": 8, "fours": 1, "sixes": 0}
+  ],
+  "out": [
+    {"name": "Kabir Nair", "runs": 31, "balls": 22},
+    {"name": "Rohan Iyer", "runs": 24, "balls": 20},
+    {"name": "Dev Malhotra", "runs": 14, "balls": 15},
+    {"name": "Ishaan Bose", "runs": 9, "balls": 12}
+  ],
+  "yet_to_bat": ["Neel Prasad", "Yash Verma", "Tanay Joshi"],
+  "bowler_offset": 1,
+  "bowlers": [
+    {"name": "Liam Carter", "type": "right-arm fast"},
+    {"name": "Oscar Hayes", "type": "left-arm spin"},
+    {"name": "Jack Mercer", "type": "right-arm fast"},
+    {"name": "Noah Briggs", "type": "off-spin"},
+    {"name": "Ethan Doyle", "type": "right-arm fast-medium"}
+  ],
+  "events": [],
+  "script": ["1","4","W","0","6","1","2","4","W","1","1","6","0","1","2","4","1","W","1","1","6","2"]
+}
